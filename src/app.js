@@ -1,6 +1,5 @@
-const express = require('express');
-const routes = require('./routes/tarefas.routes');
-const { notFound, errorHandler } = require('./middlewares/errrorHandler');
+import express from 'express';
+import tarefasRoutes from './routes/tarefas.routes.js';
 
 const app = express();
 
@@ -8,9 +7,10 @@ app.use(express.json());
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
-app.use('/tarefas', routes);
+app.use('/tarefas', tarefasRoutes);
 
-app.use(notFound);
-app.use(errorHandler);
+app.use((req, res) => {
+  res.status(404).json({ error: 'Rota não encontrada.' });
+});
 
-module.exports = app;
+export default app;

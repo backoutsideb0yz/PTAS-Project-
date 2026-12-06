@@ -1,18 +1,23 @@
-import { pool } from '../config/database.js';
+import * as tarefasModel from '../models/tarefas.model.js';
 
 export class ErroDeValidacao extends Error {
-  constructor(message) {
-    super(message);
+  constructor(mensagem) {
+    super(mensagem);
     this.name = 'ErroDeValidacao';
   }
 }
 
-export async function listar() {
-  const { rows } = await pool.query('SELECT * FROM tarefas ORDER BY id');
-  return rows;
+function formatar(tarefa) {
+  const { _id, ...resto } = tarefa;
+  return { id: _id.toString(), ...resto };
 }
 
-export async function criar({ titulo, descricao, concluida }) {
+export async function listar() {
+  const tarefas = await tarefasModel.listarTodas();
+  return tarefas.map(formatar);
+}
+
+export async function criar({ titulo, descricao, concluida } = {}) {
   if (typeof titulo !== 'string' || titulo.trim() === '') {
     throw new ErroDeValidacao('O título é obrigatório.');
   }
@@ -23,11 +28,12 @@ export async function criar({ titulo, descricao, concluida }) {
     throw new ErroDeValidacao('O campo "concluida" deve ser true ou false.');
   }
 
-  const { rows } = await pool.query(
-    `INSERT INTO tarefas (titulo, descricao, concluida)
-     VALUES ($1, $2, $3)
-     RETURNING *`,
-    [titulo.trim(), descricao?.trim() ?? null, concluida ?? false]
-  );
-  return rows[0];
+  const id = await tarefasModel.salvar({
+    titulo: titulo.trim(),
+    descricao: typeof descricao === 'string' ? descricao.trim() : null,
+    concluida: concluida ?? false,
+  });
+
+  const tarefaCriada = await tarefasModel.encontrarPorId(id);
+  return formatar(tarefaCriada);
 }

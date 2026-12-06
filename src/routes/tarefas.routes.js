@@ -6,6 +6,6 @@ const rotas = Router();
 rotas
   .route('/')
   .get(tarefasController.listar)
-  .post(validateTasks, tarefasController.criar);
+  .post(tarefasController.criar);
 
 export default rotas;
