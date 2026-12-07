@@ -17,7 +17,7 @@ export async function iniciarConexao() {
   const cliente = new MongoClient(MONGODB_URI);
 
   try {
-    await cliente.connect();9
+    await cliente.connect();
     await cliente.db('admin').command({ ping: 1 });
   } catch (erro) {
     await cliente.close();
