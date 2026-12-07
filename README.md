@@ -11,11 +11,20 @@ O código é organizado em camadas: routes, controllers, services e models.
 npm install
 ```
 
-2. Crie o arquivo `.env` a partir do exemplo:
+2. Crie o arquivo `.env` a partir do exemplo e preencha com os seus valores:
 
 ```
 cp .env.example .env
 ```
+
+O `.env.example` é só um modelo. No `.env`, use os valores reais do seu ambiente. Com o MongoDB do Docker deste projeto, fica assim:
+
+```
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DB_NAME=minha_api
+```
+
+O `.env` não vai para o GitHub (está no `.gitignore`).
 
 3. Suba o banco de dados (MongoDB no Docker):
 
