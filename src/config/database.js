@@ -9,10 +9,11 @@ async function iniciarConexao() {
   if (conexao.banco) return conexao.banco;
 
   const { MONGODB_URI, MONGODB_DB_NAME } = process.env;
+  console.log('URI usada:', MONGODB_URI);
 
   if (!MONGODB_URI || !MONGODB_DB_NAME) {
     throw new Error('Configure MONGODB_URI e MONGODB_DB_NAME no .env');
-  }
+  }4
 
   const cliente = new MongoClient(MONGODB_URI);
 
