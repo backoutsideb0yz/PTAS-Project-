@@ -1,6 +1,6 @@
-import * as tarefasModel from '../models/tarefas.model.js';
+const tarefasModel = require('../models/tarefas.model');
 
-export class ErroDeValidacao extends Error {
+class ErroDeValidacao extends Error {
   constructor(mensagem) {
     super(mensagem);
     this.name = 'ErroDeValidacao';
@@ -12,12 +12,12 @@ function formatar(tarefa) {
   return { id: _id.toString(), ...resto };
 }
 
-export async function listar() {
+async function listar() {
   const tarefas = await tarefasModel.listarTodas();
   return tarefas.map(formatar);
 }
 
-export async function criar({ titulo, descricao, concluida } = {}) {
+async function criar({ titulo, descricao, concluida } = {}) {
   if (typeof titulo !== 'string' || titulo.trim() === '') {
     throw new ErroDeValidacao('O título é obrigatório.');
   }
@@ -37,3 +37,5 @@ export async function criar({ titulo, descricao, concluida } = {}) {
   const tarefaCriada = await tarefasModel.encontrarPorId(id);
   return formatar(tarefaCriada);
 }
+
+module.exports = { ErroDeValidacao, listar, criar };

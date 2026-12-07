@@ -1,5 +1,5 @@
-import { Router } from 'express';
-import * as tarefasController from '../controllers/tarefas.controller.js';
+const { Router } = require('express');
+const tarefasController = require('../controllers/tarefas.controller');
 
 const rotas = Router();
 
@@ -8,4 +8,4 @@ rotas
   .get(tarefasController.listar)
   .post(tarefasController.criar);
 
-export default rotas;
+module.exports = rotas;

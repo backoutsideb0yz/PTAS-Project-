@@ -1,5 +1,5 @@
-import express from 'express';
-import tarefasRoutes from './routes/tarefas.routes.js';
+const express = require('express');
+const tarefasRoutes = require('./routes/tarefas.routes');
 
 const app = express();
 
@@ -13,4 +13,4 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Rota não encontrada.' });
 });
 
-export default app;
+module.exports = app;
