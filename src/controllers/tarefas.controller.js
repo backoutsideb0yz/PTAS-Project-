@@ -1,5 +1,5 @@
-import * as tarefasService from '../services/tarefas.service.js';
-import { ErroDeValidacao } from '../services/tarefas.service.js';
+const tarefasService = require('../services/tarefas.service');
+const { ErroDeValidacao } = tarefasService;
 
 function responderErro(res, erro, mensagemPadrao) {
   if (erro instanceof ErroDeValidacao) {
@@ -9,7 +9,7 @@ function responderErro(res, erro, mensagemPadrao) {
   return res.status(500).json({ error: mensagemPadrao });
 }
 
-export const listar = async (req, res) => {
+const listar = async (req, res) => {
   try {
     const tarefas = await tarefasService.listar();
     return res.status(200).json(tarefas);
@@ -18,7 +18,7 @@ export const listar = async (req, res) => {
   }
 };
 
-export const criar = async (req, res) => {
+const criar = async (req, res) => {
   try {
     const dados = req.body || {};
     const novaTarefa = await tarefasService.criar(dados);
@@ -27,3 +27,5 @@ export const criar = async (req, res) => {
     return responderErro(res, erro, 'Erro interno ao criar a tarefa.');
   }
 };
+
+module.exports = { listar, criar };

@@ -1,20 +1,22 @@
-import { ObjectId } from 'mongodb';
-import { pegarBanco } from '../config/database.js';
+const { ObjectId } = require('mongodb');
+const { pegarBanco } = require('../config/database');
 
 function colecao() {
   return pegarBanco().collection('tarefas');
 }
 
-export async function listarTodas() {
+async function listarTodas() {
   return colecao().find().toArray();
 }
 
-export async function salvar(tarefa) {
+async function salvar(tarefa) {
   const resultado = await colecao().insertOne(tarefa);
   return resultado.insertedId;
 }
 
-export async function encontrarPorId(id) {
+async function encontrarPorId(id) {
   if (!ObjectId.isValid(id)) return null;
   return colecao().findOne({ _id: new ObjectId(id) });
 }
+
+module.exports = { listarTodas, salvar, encontrarPorId };
