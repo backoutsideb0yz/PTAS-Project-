@@ -1,7 +1,8 @@
-# API de Tarefas
+# API de Gerenciamento de Projetos
 
-API simples para gerenciar tarefas, feita com Node.js, Express e MongoDB.
-O código é organizado em camadas: routes, controllers, services e models.
+API simples para gerenciar tarefas, usuários, projetos e comentários, feita com Node.js, Express e MongoDB.
+
+O código utiliza CommonJS e é organizado em camadas: routes, controllers, services e models.
 
 ## Como rodar
 
@@ -38,7 +39,7 @@ npm run db:up
 npm run dev
 ```
 
-Acessa em http://localhost:3000
+Acesse em http://localhost:3000
 
 ## Scripts
 
@@ -47,13 +48,28 @@ Acessa em http://localhost:3000
 - `npm run db:up`: sobe o MongoDB
 - `npm run db:down`: desliga o MongoDB
 
+## Entidades
+
+- Tarefas
+- Usuários
+- Projetos
+- Comentários
+
 ## Rotas
 
 - GET /health
 - GET /tarefas
 - POST /tarefas
+- GET /usuarios
+- POST /usuarios
+- GET /projetos
+- POST /projetos
+- GET /comentarios
+- POST /comentarios
 
-## Exemplo
+## Exemplos
+
+### Tarefas
 
 ```
 POST /tarefas
@@ -64,14 +80,75 @@ POST /tarefas
 }
 ```
 
+### Usuários
+
+```
+POST /usuarios
+{
+  "nome": "Wilson",
+  "email": "wilson@email.com"
+}
+```
+
+### Projetos
+
+```
+POST /projetos
+{
+  "nome": "Projeto Integrador",
+  "descricao": "Projeto de informática"
+}
+```
+
+### Comentários
+
+```
+POST /comentarios
+{
+  "texto": "Muito bom o projeto"
+}
+```
+
 ## Regras
+
+### Tarefas
 
 - titulo é obrigatório (máximo 100 caracteres)
 - descricao é opcional
 - concluida é opcional e deve ser true ou false (padrão: false)
 
+### Usuários
+
+- nome é obrigatório (mínimo 3 caracteres)
+- email é obrigatório e deve conter @
+
+### Projetos
+
+- nome é obrigatório (mínimo 3 caracteres)
+- descricao é opcional
+
+### Comentários
+
+- texto é obrigatório
+
+## Estrutura do projeto
+
+```
+src/
+├── config/
+├── controllers/
+├── models/
+├── routes/
+├── services/
+├── app.js
+└── server.js
+```
+
 ## Respostas
 
-- 201: tarefa criada
+- 200: requisição realizada com sucesso
+- 201: cadastro realizado com sucesso
 - 400: dados inválidos
 - 404: rota não encontrada
+- 500: erro interno do servidor
+```
